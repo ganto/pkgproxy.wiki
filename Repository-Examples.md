@@ -2,7 +2,7 @@ This page lists a number of examples for Linux package repository configurations
 
 # Google Chrome
 `pkgproxy.yaml` snippet:
-```
+```yaml
 repositories:
   google-chrome:
     suffixes:
@@ -14,7 +14,7 @@ repositories:
 
 ## DNF repo
 `/etc/yum.repos.d/google-chrome.repo`:
-```
+```ini
 [google-chrome]
 name=google-chrome
 baseurl=http://<pkgproxy>:8080/google-chrome/rpm/stable/$basearch
@@ -35,13 +35,13 @@ Architectures: amd64
 Signed-By: /usr/share/keyrings/google-chrome.gpg
 ```
 Requires the manual import of the GPG key via:
-```
+```shell
 curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor --yes -o /usr/share/keyrings/google-chrome.gpg
 ```
 
 # Visual Studio Code
 `pkgproxy.yaml` snippet:
-```
+```yaml
 repositories:
   vscode:
     suffixes:
@@ -53,7 +53,7 @@ repositories:
 
 ## DNF repo
 `/etc/yum.repos.d/vscode.repo`:
-```
+```ini
 [code]
 name=Visual Studio Code
 baseurl=http://<pkgproxy>:8080/vscode/yumrepos/vscode
@@ -76,4 +76,6 @@ Signed-By: /usr/share/keyrings/microsoft.gpg
 ```
 
 Requires the manual import of the GPG key via:
-`curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft.gpg`
+```shell
+curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft.gpg
+```

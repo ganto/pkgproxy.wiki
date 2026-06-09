@@ -79,3 +79,46 @@ Requires the manual import of the GPG key via:
 ```shell
 curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft.gpg
 ```
+
+# Fedora Cisco OpenH264
+`pkgproxy.yaml` snippet:
+```yaml
+repositories:
+  fedora-cisco-openh264:
+    suffixes:
+      - rpm
+    mirrors:
+      - https://codecs.fedoraproject.org/openh264/
+```
+
+## Fedora DNF repo
+`/etc/yum.repos.d/fedora-cisco-openh264.repo`:
+```ini
+[fedora-cisco-openh264]
+name=Fedora $releasever openh264 (From Cisco) - $basearch
+baseurl=http://<pkgproxy>:8080/fedora-cisco-openh264/$releasever/$basearch
+type=rpm
+enabled=1
+metadata_expire=14d
+repo_gpgcheck=0
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-$releasever-$basearch
+skip_if_unavailable=True
+```
+
+## EPEL DNF repo
+`/etc/yum.repos.d/fedora-cisco-openh264.repo`:
+```ini
+[fedora-cisco-openh264]
+name=Fedora $releasever openh264 (From Cisco) - $basearch
+#baseurl=http://<pkgproxy>:8080/fedora-cisco-openh264/epel/$releasever/$basearch/os   # EPEL 9
+baseurl=http://<pkgproxy>:8080/fedora-cisco-openh264/epel/$releasever/$basearch       # EPEL 10
+type=rpm
+enabled=1
+metadata_expire=14d
+repo_gpgcheck=0
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-$releasever
+skip_if_unavailable=True
+```
+To get the correct GPG key for the package validation ensure to have installed the `epel-release-latest` RPM as described at [Getting started with EPEL](https://docs.fedoraproject.org/en-US/epel/getting-started/).
